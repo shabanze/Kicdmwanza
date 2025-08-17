@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- the 2 lines below is needed -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Website</title>
+</head>
+<body>
+<header>
+   <!-- HAMBURGER ICON -->
+    <div class="menu-toggle" id="menu-toggle">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <div class="logo">
+        <img src="assets/photo/logo.png" alt="College Logo">
+        <h2>Kicd_Mwanza_Cumpus </h2>
+    </div>
+
+   
+
+    <nav id="menu">
+     
+        <a href="#">Home</a>
+        <a href="about us.html">About Us</a>
+        <a href="Course.html">Course we Offer</a>
+        <a href="admission.html">Admissions</a>
+        <a href="contact.html">Contact</a>
+        
+    </nav>
+      <!-- Bendera kwa tafsiri -->
+    <div class="language-switcher">
+        <img src="assets/flags/tan.jpg" alt="Swahili" onclick="translateTo('sw')" style="width: 30px; cursor: pointer; margin-right: 10px;">
+        <img src="assets/flags/englandiconflag.png" alt="English" onclick="translateTo('eng')" style="width: 30px; cursor: pointer;">
+    </div>
+</nav>
+
+<!-- Google Translate element (imefichwa) -->
+<div id="google_translate_element" style="display:none;"></div>
+</header>
+
+<script>
+    // JavaScript for Mobile Menu Toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+
+    menuToggle.addEventListener('click', () => {
+        menu.classList.toggle('active');
+    });
+</script>
+<!-- ===== IMAGE SLIDER ===== -->
+<div class="slider">
+  <div class="slides">
+    <img src="images/slide/s1.jpg" alt="Campus View">
+    <img src="images/slide/s2.jpg" alt="Students in Class">
+    <img src="images/slide/s3.jpg" alt="Library">
+    <img src="images/slide/s4.jpg" alt="Library">
+  
+  </div>
+</div>
+
+
+<!-- ===== MAIN CONTENT ===== -->
+<section class="three-column-section">
+  
+  <!-- KUSHOTO: Latest News & Downloads -->
+  <div class="column latest-news">
+    <h2>📢 Latest News & Downloads</h2>
+    <div class="news-item">
+      <h4>Admission List 2025</h4>
+      <a href="files/admission-list-2025.pdf" download>Download PDF</a>
+    </div>
+    <div class="news-item">
+      <h4>Exam Timetable</h4>
+      <a href="files/exam-timetable.pdf" download>Download PDF</a>
+    </div>
+    <div class="news-item">
+      <h4>Student Handbook</h4>
+      <a href="files/student-handbook.pdf" download>Download PDF</a>
+    </div>
+  </div>
+
+  <!-- KATIKATI: Welcome Message -->
+  <div class="column welcome-message">
+    <h2>Welcome to Kicd_Mwanza_Cumpus</h2>
+    <p>
+      We are dedicated to providing quality education, fostering innovation, and shaping future leaders.  
+      Explore our diverse academic programs, vibrant campus life, and supportive learning environment.
+    </p>
+    <a href="#about" class="btn">Learn More</a>
+  </div>
+
+  <!-- KULIA: Contact Form -->
+  <div class="column contact-form">
+    <h2>📩 Send Us a Message</h2>
+    <form action="send_email.php" method="post">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+</section>
+
+<!-- ===== STAFF, EVENTS & ALBUM SLIDERS SECTION ===== -->
+<section class="three-columns-slider">
+
+  <!-- Column 1: Staff Pictures Slider -->
+  <div class="column">
+    <h2>Our Staff</h2>
+    <div class="slider-container" id="staff-slider">
+      <img src="assets/staffs/st.jpg" alt="Staff 1" class="slide active">
+      <img src="assets/staffs/st1.jpg" alt="Staff 2" class="slide">
+      <img src="assets/staffs/st.jpg" alt="Staff 3" class="slide">
+    </div>
+    <p class="caption" id="staff-caption">Dr. John Doe - Principal</p>
+  </div>
+
+  <!-- Column 2: College Events Slider -->
+  <div class="column">
+    <h2>College Events</h2>
+    <div class="slider-container" id="events-slider">
+      <img src="assets/eventsphoto/event1.jpg" alt="Graduation" class="slide active">
+      <img src="assets/eventsphoto/event2.jpg" alt="Sports Day" class="slide">
+      <img src="seminar.jpg" alt="Seminar" class="slide">
+    </div>
+    <p class="caption" id="events-caption">Graduation 2024 Ceremony</p>
+  </div>
+
+  <!-- Column 3: Photo Album Slider -->
+  <div class="column">
+    <h2>Photo Album</h2>
+    <div class="slider-container" id="album-slider">
+      <img src="assets/album/album1.jpg" alt="Campus Life" class="slide active">
+      <img src="album2.jpg" alt="Class Activities" class="slide">
+      <img src="album3.jpg" alt="Community Service" class="slide">
+    </div>
+    <p class="caption" id="album-caption">Campus Life</p>
+  </div>
+
+</section>
+
+<!-- ===== MOVING TEXT (MARQUEE) ===== -->
+<div class="marquee">
+  <p>📢 Semester Opening: September 1, 2025 | 📚 Registration Deadline: January 10, 2025 | 🎓 Graduation Ceremony: September 13, 2025</p>
+</div>
+
+<style>
+  /* Three columns layout */
+  .three-columns-slider {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: #dfc57edc;
+  }
+
+  .three-columns-slider .column {
+    flex: 1;
+    background: #e6dfb8d0;
+    border: 2px solid #15056eff;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .three-columns-slider h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 8px;
+  }
+
+  /* Slider container */
+  .slider-container {
+    position: relative;
+    width: 100%;
+    max-height: 180px;
+    overflow: hidden;
+  }
+
+  .slider-container img.slide {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    display: none;
+  }
+
+  .slider-container img.slide.active {
+    display: block;
+  }
+
+  /* Caption */
+  .caption {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: #555;
+    font-weight: 600;
+  }
+
+  /* Marquee */
+  .marquee {
+    background: #2c3e50;
+    color: white;
+    padding: 10px 0;
+    margin-top: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee p {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-left 15s linear infinite;
+  }
+
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .three-columns-slider {
+      flex-direction: column;
+    }
+    .slider-container img.slide {
+      height: 250px;
+    }
+  }
+</style>
+
+<script>
+  // Data for each slider (images and captions)
+  const slidersData = {
+    "staff-slider": [
+      { src: "staff1.jpg", caption: "Dr. John Doe - Principal" },
+      { src: "staff2.jpg", caption: "Mrs. Jane Smith - Dean of Students" },
+      { src: "staff3.jpg", caption: "Mr. Peter Brown - ICT Department" }
+    ],
+    "
+
+<!-- ===== FOOTER WITH SOCIAL MEDIA ICONS ===== -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-section links">
+      <h3>Important Links</h3>
+      <ul>
+        <li><a href="https://nactevet.go.tz" target="_blank" rel="noopener">NACTEVET</a></li>
+        <li><a href="https://www.nida.go.tz" target="_blank" rel="noopener">NIDA</a></li>
+        <li><a href="https://ajiraportal.go.tz" target="_blank" rel="noopener">Ajira Portal</a></li>
+        <li><a href="https://www.tamisemi.go.tz" target="_blank" rel="noopener">Tamisemi</a></li>
+        <li><a href="https://www.necta.go.tz" target="_blank" rel="noopener">NECTA</a></li>
+      </ul>
+    </div>
+    <div class="footer-section contact">
+      <h3>Contact Us</h3>
+      <p>Kicd_Mwanza_Cumpus, P.O Box 123 mwanza, Tanzania</p>
+      <p>Email: info@Kicd_Mwanza_Cumpus.ac.tz</p>
+      <p>Phone: +255 22 1234567</p>
+      <div class="social-icons">
+        <a href="https://facebook.com/kisarawecollege" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg fill="currentColor" height="24" width="24" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.54 9.8v-6.93h-3.4v-2.87h3.4v-2.19c0-3.37 2-5.23 5.07-5.23 1.47 0 3 .26 3 .26v3.3h-1.7c-1.67 0-2.19 1.03-2.19 2.09v2.47h3.74l-.6 2.87h-3.14V21.8A10 10 0 0022 12z"/></svg>
+        </a>
+        <a href="https://twitter.com/kisarawecollege" target="_blank" rel="noopener" aria-label="Twitter">
+          <svg fill="currentColor" height="24" width="24" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.59-2.46.69a4.3 4.3 0 001.9-2.37 8.63 8.63 0 01-2.72 1.03 4.28 4.28 0 00-7.29 3.9 12.14 12.14 0 01-8.81-4.47 4.28 4.28 0 001.32 5.71 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.44 4.2 4.29 4.29 0 01-1.93.07 4.28 4.28 0 003.99 2.98 8.58 8.58 0 01-5.3 1.83A8.75 8.75 0 012 19.54a12.1 12.1 0 006.56 1.92c7.88 0 12.2-6.54 12.2-12.2 0-.19 0-.39-.01-.58A8.7 8.7 0 0022.46 6z"/></svg>
+        </a>
+        <a href="https://instagram.com/kisarawecollege" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg fill="currentColor" height="24" width="24" viewBox="0 0 24 24"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 3.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+        </a>
+        <a href="https://linkedin.com/company/kisarawecollege" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg fill="currentColor" height="24" width="24" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 007.5 6a2.5 2.5 0 11-2.52-2.5zm.02 4.5H2v14h3V8zm7 0h-3v14h3v-7c0-1.67 2-1.8 2 0v7h3v-8c0-4.1-4.43-3.95-5-1.95z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; <span id="year"></span> Kicd_Mwanza_Cumpus. All rights reserved.
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 30px 20px 15px;
+    border-top: 4px solid #2980b9;
+    font-size: 0.9rem;
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .footer-section {
+    flex: 1 1 250px;
+    margin: 10px;
+  }
+
+  .footer-section h3 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #2980b9;
+    padding-bottom: 8px;
+  }
+
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-section ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-section ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-section ul li a:hover {
+    color: #27ae60;
+    text-decoration: underline;
+  }
+
+  .footer-section.contact p {
+    margin: 6px 0;
+  }
+
+  .social-icons {
+    margin-top: 15px;
+  }
+
+  .social-icons a {
+    display: inline-block;
+    margin-right: 12px;
+    color: #ecf0f1;
+    transition: color 0.3s ease;
+  }
+
+  .social-icons a:hover {
+    color: #27ae60;
+  }
+
+  .social-icons svg {
+    vertical-align: middle;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .footer-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    .footer-section {
+      margin: 15px 0;
+    }
+    .social-icons a {
+      margin-right: 8px;
+    }
+  }
+</style>
+
+<script>
+  // Dynamic year in copyright
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<!-- ===== FOOTER WITH SOCIAL MEDIA ICONS ===== -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-section links">
+      <h3>Important Links</h3>
+      <ul>
+        <li><a href="https://nactevet.go.tz" target="_blank" rel="noopener">NACTEVET</a></li>
+        <li><a href="https://www.nida.go.tz" target="_blank" rel="noopener">NIDA</a></li>
+        <li><a href="https://ajiraportal.go.tz" target="_blank" rel="noopener">Ajira Portal</a></li>
+        <li><a href="https://www.tamisemi.go.tz" target="_blank" rel="noopener">Tamisemi</a></li>
+        <li><a href="https://www.necta.go.tz" target="_blank" rel="noopener">NECTA</a></li>
+      </ul>
+    </div>
+    <div class="footer-section contact">
+      <h3>Contact Us</h3>
+      <p>Kicd_Mwanza_Cumpus, P.O Box 123, mwanza, Tanzania</p>
+      <p>Email: info@Kicd_Mwanza_Cumpus.ac.tz</p>
+      <p>Phone: +255 22 1234567</p>
+      <div class="social-icons">
+        <a href="https://facebook.com/kisarawecollege" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg fill="currentColor" height="24" width="24" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.54 9.8v-6.93h-3.4v-2.87h3.4v-2.19c0-3.37 2-5.23 5.07-5.23 1.47 0 3 .26 3 .26v3.3h-1.7c-1.67 0-2.19 1.03-2.19 2.09v2.47h3.74l-.6 2.87h-3.14V21.8A10 10 0 0022 12z"/></svg>
+        </a>
+        <a href="https://twitter.com/kisarawecollege" target="_blank" rel="noopener" aria-label="Twitter">
+          <svg fill="currentColor" height="24" width="24" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.59-2.46.69a4.3 4.3 0 001.9-2.37 8.63 8.63 0 01-2.72 1.03 4.28 4.28 0 00-7.29 3.9 12.14 12.14 0 01-8.81-4.47 4.28 4.28 0 001.32 5.71 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.44 4.2 4.29 4.29 0 01-1.93.07 4.28 4.28 0 003.99 2.98 8.58 8.58 0 01-5.3 1.83A8.75 8.75 0 012 19.54a12.1 12.1 0 006.56 1.92c7.88 0 12.2-6.54 12.2-12.2 0-.19 0-.39-.01-.58A8.7 8.7 0 0022.46 6z"/></svg>
+        </a>
+        <a href="https://instagram.com/kisarawecollege" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg fill="currentColor" height="24" width="24" viewBox="0 0 24 24"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 3.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+        </a>
+        <a href="https://linkedin.com/company/kisarawecollege" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg fill="currentColor" height="24" width="24" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 007.5 6a2.5 2.5 0 11-2.52-2.5zm.02 4.5H2v14h3V8zm7 0h-3v14h3v-7c0-1.67 2-1.8 2 0v7h3v-8c0-4.1-4.43-3.95-5-1.95z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; <span id="year"></span>Kicd_Mwanza_Cumpus. All rights reserved.
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 30px 20px 15px;
+    border-top: 4px solid #2980b9;
+    font-size: 0.9rem;
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .footer-section {
+    flex: 1 1 250px;
+    margin: 10px;
+  }
+
+  .footer-section h3 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #2980b9;
+    padding-bottom: 8px;
+  }
+
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-section ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-section ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-section ul li a:hover {
+    color: #27ae60;
+    text-decoration: underline;
+  }
+
+  .footer-section.contact p {
+    margin: 6px 0;
+  }
+
+  .social-icons {
+    margin-top: 15px;
+  }
+
+  .social-icons a {
+    display: inline-block;
+    margin-right: 12px;
+    color: #ecf0f1;
+    transition: color 0.3s ease;
+  }
+
+  .social-icons a:hover {
+    color: #27ae60;
+  }
+
+  .social-icons svg {
+    vertical-align: middle;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .footer-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    .footer-section {
+      margin: 15px 0;
+    }
+    .social-icons a {
+      margin-right: 8px;
+    }
+  }
+</style>
+
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'eng',
+        includedLanguages: 'eng,sw',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+}
+
+function translateTo(lang) {
+    var select = document.querySelector("#google_translate_element select");
+    if (select) {
+        for (var i = 0; i < select.options.length; i++) {
+            if (select.options[i].value.indexOf(lang) > -1) {
+                select.selectedIndex = i;
+                select.dispatchEvent(new Event('change'));
+                break;
+            }
+        }
+    }
+}
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+</body>
+</html>
